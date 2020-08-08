@@ -194,7 +194,7 @@ The Gillepsie algorithm that runs the stochastic dynamics of this model can be r
 
 This class implements a model of extended SEIRS dynamics for populations with a structured [contact network](Extended-SEIRS-Model-Description#contact-networks) (as opposed to standard mean-field compartment models, which assume uniform mixing of the population). When using this network model, a graph specifying the contact network must be specified, where each node represents an individual in the population and edges connect individuals who have regular interactions.
 
-This model also scenarios where individuals enter quarantine states in which their parameters and interactions may be different from baseline.  Given that this model models transmission on contact networks, a separate graph defining the interactions for individuals in quarantine can be specified (i.e., the [quarantine contact network](Extended-SEIRS-Model-Description#quarantine-contacts)).
+This model also supports scenarios where individuals enter quarantine states in which their parameters and interactions may be different from baseline.  Given that this model models transmission on contact networks, a separate graph defining the interactions for individuals in quarantine can be specified (i.e., the [quarantine contact network](Extended-SEIRS-Model-Description#quarantine-contacts)).
 
 - The baseline contact network is specified by providing a ```networkx``` ```Graph``` object or a ```numpy``` `2d array` representing the adjacency matrix to the `G` constructor argument. 
 - The quarantine contact network is specified by providing a ```networkx``` ```Graph``` object or a ```numpy``` `2d array` representing the adjacency matrix to the `G_Q` constructor argument. 
