@@ -16,7 +16,7 @@
  - [TTI Simulation Loop](TTI-Simulation-Loop)
 
 **Simulation Demos**
- - [Ext. SEIRS Demographic Community TTI](TODO)
+ - [Ext. SEIRS Community TTI](TODO)
  - [Ext. SEIRS Workplace TTI](TODO)
  - [Basic Mean-field SEIRS Model](TODO)
  - [Basic SEIRS Network Model](TODO)
