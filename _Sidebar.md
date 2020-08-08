@@ -18,5 +18,5 @@
 **Simulation Demos**
  - [Ext. SEIRS Community TTI](TODO)
  - [Ext. SEIRS Workplace TTI](TODO)
- - [Basic SEIRS Mean-field Model](TODO)
+ - [Basic SEIRS Model](TODO)
  - [Basic SEIRS Network Model](TODO)
