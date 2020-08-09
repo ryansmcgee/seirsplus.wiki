@@ -60,7 +60,7 @@ Code implementing the FARZ algorithm can be found [on github](https://github.com
 #### FARZ Parameters
 
 Parameter | Description | Data Type
------|-----|-----|-----
+-----|-----|-----
 n       | number of nodes | REQUIRED
 m       | number of edges created per node | REQUIRED
 k       | number of communities | REQUIRED
@@ -134,8 +134,8 @@ Argument | Description | Data Type | Default Value
 ```demographic_data``` | dictionary specifying age and household composition distributions<br>*See [Demographic calibration](#demographic-calibration) for more info* | `dict` | REQUIRED
 ```layer_generator``` | The algorithm to use in generating in network layer ([`'FARZ'`](#farz-networks) or ['`LFR'`](#lfr-networks) | `string` | `'FARZ'`
 ```layer_info``` | dictionary specifying the age groups and mean degree targets for each network layer<br>*See [Layer definitions](#layer-defintions) for more info* | `dict` | `None`<br>*(use default layers)
-```distancing_scales``` | list of social distancing scales for which versions of the network should be returned <br>*See [Social distancing](#social-distancing) for more info*  | `list` | []
-```isolation_groups``` | list of age groups for which a version of the network should be returned with their out-of-household edges removed<br>*See [Age group isolation](#age-group-isolation) for more info* | `list` | []
+```distancing_scales``` | list of social distancing scales for which versions of the network should be returned <br>*See [Social distancing](#social-distancing) for more info*  | `list` | `[]`
+```isolation_groups``` | list of age groups for which a version of the network should be returned with their out-of-household edges removed<br>*See [Age group isolation](#age-group-isolation) for more info* | `list` | `[]`
 
 This function returns the following
 
@@ -148,7 +148,7 @@ Returned | Description | Data Type
 
 ### Workplace Network
 
-<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/workplace_network.png" width="300">
+<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/workplace_network.png" width="400">
 
 We define a function for generating contact networks that resemble workplaces and other multi-level modular groups.
 
@@ -156,7 +156,7 @@ We define a function for generating contact networks that resemble workplaces an
 
 The number of cohorts, number of employees per cohort, number of teams per cohort, number of teams employees belong to, mean intra-cohort degree, percent of within- and between-team connections, and percent of intra- and inter-cohort connections can be controlled with the arguments to the `generate_demographic_contact_network()` function (some of which are passed as [parameters to the FARZ generator](#FARZ-parameters)).
 
-#### Social distancing
+#### Distancing
 
 This function can optionally return a version of the generated network where social distancing has been applied by using the edge pruning mechanism of the [`custom_exponential_graph()` function](#custom-exponential-graph-function) (also included in this package). The user provides a list of distancing magnitude values to the `distancing_scales` argument of the `generate_demographic_contact_network()` function (which are passed to the `scale` argument of the [`custom_exponential_graph()` function](#custom-exponential-graph-function); the smaller the scale value, the more edge pruning and thus distancing is applied. A version of the generated network is returned for every distancing scale in the list provided to `distancing_scales` (in addition to the baseline network). 
 
@@ -171,8 +171,8 @@ Argument | Description | Data Type | Default Value
 `num_teams_per_cohort` | number of teams per cohort<br>*number of communities per FARZ layer, FARZ param `k`*<br>*(can provide single value to use in all cohorts or list of values for each cohort)* | t | `10`
 `mean_intracohort_degree` | mean number of within cohort contacts per individual<br>*mean degree per FARZ layer, FARZ param `m`<br>*(can provide single value to use in all cohorts or list of values for each cohort)* | t | `6`
 `pct_contacts_intercohort` | percentage of each employee's total workplace contacts (total degree) that are inter-cohort interactions | `float` | `0.2`
-`farz_params` | dictionary specifying parameters for the FARZ network generator, other than params `n`, `k`, and `m` which are given by the arguments above<br>default: `{'alpha':5.0`, 'gamma':5.0, 'beta':0.5, 'r':1, 'q':0.0, 'phi':1, 'b':0, 'epsilon':1e-6} | `dict` | see left
-`distancing_scales` | list of social distancing scales for which versions of the network should be returned <br>*See [Social distancing](#social-distancing) for more info*  | `list` | []
+`farz_params` | dictionary specifying parameters for the FARZ network generator, other than params `n`, `k`, and `m` which are given by the arguments above<br>default: `{'alpha':5.0, 'gamma':5.0, 'beta':0.5, 'r':1, 'q':0.0, 'phi':1, 'b':0, 'epsilon':1e-6}` | `dict` | see left
+`distancing_scales` | list of social distancing scales for which versions of the network should be returned <br>*See [Social distancing](#distancing) for more info*  | `list` | `[]`
 
 This function returns the following
 
