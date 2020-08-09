@@ -116,7 +116,7 @@ from models import *
 from networks import *
 from sim_loops import *
 from utilities import *
-```*
+```
 
 ### Full Code Documentation
 
