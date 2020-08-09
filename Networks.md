@@ -120,3 +120,29 @@ Returned | Description | Data Type
 `graphs` | list of graphs (networks) generated, includes baseline network always, includes distancing and/or age group isolation versions as applicable | list of `networkx Graph` objects
 `individualAgeBracketLabels` | list of the age groups assigned to each of the `N` nodes | `list` of `strings`
 `households` | list of lists giving the node IDs for each household | `list` of `lists` of `ints`
+
+### `custom_exponential_graph()` function
+
+This function defines an edge pruning mechanism that returns a modified version of a graph where a subset of the original edges have been removed. 
+
+Here is the process:
+ * For each node:
+    * Count the number of neighbors of the node *N*
+    * Draw a random number *R* from an exponential distribution with some mean=*M*. If *R > N*, set *R=N*.
+    * Randomly select *R* of this node’s neighbors to keep, delete the edges to all other neighbors.
+
+This results in network whose set of edges are a subset of the original network's edges and where the mean degree has been decreased. 
+
+This method is useful for generating quarantine or social distancing versions of a baseline contact network. 
+
+#### [`custom_exponential_graph` function](https://github.com/ryansmcgee/seirsplus/blob/a4d9b4ead8eea5bf0f09b48ff9defef209cdc831/seirsplus/networks.py#L635)
+
+The function that performs this network modification has the following arguments
+
+Argument | Description | Data Type | Default Value
+-----|-----|-----|-----
+```base_graph``` | the base graph that is to be modified <br>*(if `None` provided, this function will generate a [BA network](#barabasi-albert-networks) as a starting point using to the optional `m` and `n` arguments | `networkx Graph` object | `None`
+```scale``` | the scale (mean) of the exponential distribution used in the edge pruning method (denoted *M* above). The smaller the scale, the more edges are pruned. | `int` | 100
+```min_num_edges``` | A minimum number of edges to ensure all nodes are left with after pruning | `int` | `0`
+```m``` | the *m* argument of the `networkx` [BA network](#barabasi-albert-networks) generator (only relevant if no `base_graph` provided | `int` |9
+```n``` | the size (num nodes) of the `networkx` [BA network](#barabasi-albert-networks) to be generated (only relevant if no `base_graph` provided | `int` | `None`
