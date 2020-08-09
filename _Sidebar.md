@@ -15,6 +15,8 @@
  - [`ExtSEIRSNetworkModel`](ExtSEIRSNetworkModel-Class)
  - [TTI Simulation Loop](TTI-Simulation-Loop)
 
+[Networks](Networks)
+
 **Simulation Demos**
  - [Ext. SEIRS Community TTI](TODO)
  - [Ext. SEIRS Workplace TTI](TODO)
