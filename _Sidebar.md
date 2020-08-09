@@ -2,7 +2,6 @@
  - [Model Descriptions](Extended-SEIRS-Model-Description)
     - [Compartments](Extended-SEIRS-Model-Description#compartments)
     - [Network model](Extended-SEIRS-Model-Description#stochastic-network-model-implementation)
- - [`ExtSEIRSModel`](ExtSEIRSModel-Class)
  - [`ExtSEIRSNetworkModel`](ExtSEIRSNetworkModel-Class)
  - [TTI Simulation Loop](TTI-Simulation-Loop)
 
