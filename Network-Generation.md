@@ -69,7 +69,7 @@ alpha   | strength of common neighbor's effect on edge formation (tunes transiti
 gamma   | strength of degree similarity effect on edge formation (tunes assortativity) | `0.5`
 r       | maximum number of communities each node can belong to | `1`
 q       | probability of a node belonging to the multiple communities | `0.5`
-phi     | constant added to all community sizes, higher number makes the communities more balanced in size, default (1) results in power law community size distribution | `1`
+phi     | constant added to all community sizes, higher number makes the communities more balanced in size, `1` results in power law community size distribution | `10`
 epsilon | probability of noisy/random edges | `0.0000001`
 t       | probability of also connecting to the neighbors of a node each nodes connects to (tunes transitivity, clustering) | `0`
 
