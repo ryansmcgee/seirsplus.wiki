@@ -101,7 +101,7 @@ temporal_falseneg_rates = {
                             model.Q_asym:   {0: 0.19, 1: 0.16, 2: 0.16, 3: 0.17, 4: 0.19, 5: 0.22, 6: 0.26, 7: 0.29, 8: 0.34, 9: 0.38, 10: 0.43, 11: 0.48, 12: 0.52, 13: 0.57, 14: 0.62, 15: 0.66, 16: 0.70, 17: 0.76, 18: 0.79, 19: 0.82, 20: 0.85, 21: 0.88, 22: 0.90, 23: 0.92, 24: 0.93, 25: 0.95, 26: 0.96, 27: 0.97, 28: 0.97, 29: 0.98, 30: 0.98, 31: 0.99},
                           }
 ```
-<img align="right" src="https://github.com/ryansmcgee/seirx-dev/blob/master/ttisimloop_falseneg.png" width="370">
+<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ttisimloop_falseneg.png" width="370">
 For example, this dictionary specifies that the false negative rate for individuals on their third day of being in a symptomatic state is 0.16 (i.e., `temporal_falseneg_rates['model.I_sym'][2] = 0.16`). The values in this pre-defined `temporal_falseneg_rates` dictionary are approximate consensus false negative rates for PCR-based SARS-CoV-2 tests taken from [Kucirka et al. (2020)](https://www.acpjournals.org/doi/10.7326/M20-1495) and [Wikramaratna et al. (2020)](https://www.medrxiv.org/content/10.1101/2020.04.05.20053355v2). These predefined values are depicted at right as a function of time before/since onset of symptoms. 
 
 You can define your own temporal false negative rates by passing a dictionary with the same format as above to the `temporal_falseneg_rates` argument of `run_tti_sim()`. 
@@ -120,7 +120,7 @@ Contact tracing testing refers to testing individuals that have been identified 
 
 #### Random Testing
 
-<img align="right" src="https://github.com/ryansmcgee/seirx-dev/blob/master/ttisimloop_randomtesting.png" width="370">
+<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ttisimloop_randomtesting.png" width="370">
 
 Random testing refers to administering tests to individuals drawn at random from the population. This random testing may represent an explicit random testing program or an approximation of individuals taking advantage of available testing capacity at their own discretion (irrespective of their disease state, as opposed to symptomatic testing). The random testing pool consists of all individuals in the population, excluding individuals that are non-compliant with random testing, have previously tested positive, or are known to be non-infectious (i.e., in the *R*, *Q<sub>R</sub>*, *H* or *F* disease states). A number of individuals equal to the number of available tests from the total daily allotment (after symptomatic tests and contact tracing tests have been given out) are randomly drawn from the random testing pool and tested.
 
@@ -130,7 +130,7 @@ It may be of interest to explore testing strategies that make use of the populat
 
 ### Contact Tracing
 
-<img align="right" src="https://github.com/ryansmcgee/seirx-dev/blob/master/ttisimloop_tracing.png" width="450">
+<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ttisimloop_tracing.png" width="450">
 
 Contact tracing refers to identifying the contacts of positive cases and targeting interventions, such as testing or isolation, to these potentially exposed contacts. In this simulation loop, when an individual tests positive their contacts may be traced. If the primary positive individual is compliant with participating in tracing, then a portion of their close contacts (adjacent nodes in the contact network) are selected for tracing. The portion of contacts that are traced is given by either the `num_contacts_to_trace` argument, which specifies a fixed integer number of contacts to trace per primary positive case, or by the `pct_contacts_to_trace` argument, which specifies a percentage of of contacts to trace per primary positive case. (By default the `num_contacts_to_trace` is set to None, which results in the `pct_contacts_to_trace` argument being used, but if a value is passed to `num_contacts_to_trace` then this argument overrides `pct_contacts_to_trace`.) The contacts constituting the portion of traced contacts are chosen randomly from the primary case's set of close contacts. Some traced contacts may be non-compliant with being tested following being identified via tracing.
 
@@ -146,7 +146,7 @@ This simulation allows individuals to be isolated individually or as part of gro
 
 There are several criteria that can prompt an individual or group to enter isolation in this simulation loop:
 
-<img align="right" src="https://github.com/ryansmcgee/seirx-dev/blob/master/ttisimloop_isolation.png" width="550">
+<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ttisimloop_isolation.png" width="550">
 
  * Individuals that test positive (figure 1st column)
  * Groupmates of individuals that test positive (figure 2nd column)
