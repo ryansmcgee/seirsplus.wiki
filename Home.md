@@ -7,7 +7,7 @@ This package implements models of generalized SEIRS infectious disease dynamics 
 * Example notebooks with in-depth walkthroughs of sophisticated [Community TTT](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Community_TTI_Demo.ipynb) and [Workplace TTI](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Workplace_TTI_Demo.ipynb) simulations.
 * The [`SEIRSModel`](SEIRSModel-class) and [`SEIRSNetworkModel`](SEIRSNetworkModel-class) classes have been refactored to be in line with [Extended SEIRS Model](Extended-SEIRS-model-description) conventions. The dynamics and core implementations remain the same, but some variable names have changed, etc.
     * The versions of this classes existing before 9 Aug 2020 are now located in the `legacy_models.py` module.
-* Launch of new wiki site for documentation
+* Launch of new [wiki site](https://github.com/ryansmcgee/seirsplus/wiki) for thorough documentation of models and package features
 
 ## Overview
 
