@@ -2,78 +2,38 @@
 
 This package implements models of generalized SEIRS infectious disease dynamics with extensions that allow us to study the effect of social contact network structures, heterogeneities, stochasticity, and interventions, such as social distancing, testing, contact tracing, and isolation. 
 
-##### Latest Release: v1.0
+#### *Latest Release: v1.0 (9 Aug 2020)*
 This release
 
-#
+## Overview
 
 [**Basic SEIRS Model**]() | [**Extended SEIRS Model**](Extended-SEIRS-Model-Description)
 :-----:|:-----:
 <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/BasicSEIRS_compartments_padded.png" width="400"> | <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ExtSEIRS_compartments.png" width="400">
 [Model Description]() | [Model Description](Extended-SEIRS-Model-Description)
 [`SEIRSNetworkModel` docs]()<br>[`SEIRSModel` docs]() | [`ExtSEIRSNetworkModel` docs]()
+[Basic SEIRS Mean-field Model Demo](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Basic_SEIRS_Meanfield_Model_Demo.ipynb)<br>[Basic SEIRS Network Model Demo](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Basic_SEIRS_Network_Model_Demo.ipynb) | [Extended SEIRS Community TTI Demo](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Community_TTI_Demo.ipynb)<br>[Extended SEIRS Workplace TTI Demo](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Workplace_TTI_Demo.ipynb)
 
 #
-  
-<a name="model"></a>
-## Model Description
 
-<a name="model-seirs"></a>
 ### SEIRS Dynamics
 
-The foundation of the models in this package is the classic SEIR model of infectious disease. The SEIR model is a standard compartmental model in which the population is divided into **susceptible (S)**, **exposed (E)**, **infectious (I)**, and **recovered (R)** individuals. A susceptible member of the population becomes exposed (latent infection) when coming into contact with an infectious individual, and progresses to the infectious and then recovered states. In the SEIRS model, recovered individuals may become resusceptible some time after recovering (although re-susceptibility can be excluded if not applicable or desired). 
+The foundation of the models in this package is the classic SEIR model of infectious disease. The SEIR model is a standard compartmental model in which the population is divided into **susceptible (S)**, **exposed (E)**, **infectious (I)**, and **recovered (R)** individuals. A susceptible member of the population becomes infected (exposed) when making a transmissive contact with an infectious individual and then progresses to the infectious and finally recovered states. In the SEIRS model, recovered individuals may become resusceptible some time after recovering (although re-susceptibility can be excluded if not applicable or desired). 
 <p align="center">
-  <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/SEIRS_diagram.png" width="400"></div>
+  <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/BasicSEIRS_compartments_resus.png" width="400"></div>
 </p>
 
-The rates of transition between the states are given by the parameters:
-* σ: rate of progression (inverse of incubation period)
-* γ: rate of recovery (inverse of infectious period)
-* ξ: rate of re-susceptibility (inverse of temporary immunity period; 0 if permanent immunity)
-* μ<sub>I</sub>: rate of mortality from the disease (deaths per infectious individual per time)
-
-*Vital dynamics are also supported in these models (optional, off by default), but aren't discussed in the README.* 
-
-<a name="model-extseirs"></a>
 ### Extended SEIRS Model
 
-This model extends the classic SEIRS model of infectious disease to represent pre-symptomatic, asymptomatic, and severely symptomatic disease states, which are of particular relevance to the SARS-CoV-2 pandemic. The standard SEIR model divides the population into **susceptible (*S*)**, **exposed (*E*)**, **infectious (*I*)**, and **recovered (*R*)** individuals. In this extended model, the infectious subpopulation is further subdivided into **pre-symptomatic (*I<sub>pre</sub>*)**, **asymptomatic (*I<sub>asym</sub>*)**, **symptomatic (*I<sub>sym</sub>*)**, and **hospitalized (severely symptomatic, *I<sub>H</sub>*)**. All of these *I* compartments represent contagious individuals, but transmissibility, rates of recovery, and other parameters may vary between these disease states.
+This model extends the classic SEIRS model of infectious disease to represent pre-symptomatic, asymptomatic, and severely symptomatic disease states, which are of particular **relevance to the SARS-CoV-2 pandemic**. In this extended model, the infectious subpopulation is subdivided into **pre-symptomatic (*I<sub>pre</sub>*)**, **asymptomatic (*I<sub>asym</sub>*)**, **symptomatic (*I<sub>sym</sub>*)**, and **hospitalized (severely symptomatic, *I<sub>H</sub>*)**. All of these *I* compartments represent contagious individuals, but transmissibility, rates of recovery, and other parameters may vary between these disease states.
 
-A susceptible (*S*) member of the population becomes infected (exposed) when making a transmissive contact with an infectious individual. Newly exposed (*E*) individuals first experience a latent period during which time they are not contagious (e.g., while a virus is replicating, but before shedding). Infected individuals then progress to a pre-symptomatic infectious state (*I<sub>pre</sub>*), in which they are contagious but not yet presenting symptoms. Some infectious individuals go on to develop symptoms (*I<sub>sym</sub>*), while a portion of the population never develops symptoms despite being contagious (*I<sub>asym</sub>*). A subset of symptomatic individuals progress to a severe clinical state and must be hospitalized (*I<sub>H</sub>*), and some fraction severe cases are fatal (*F*). At the conclusion of the infectious period, infected individuals enter the recovered state (*R*) and are no longer contagious or susceptible to infection. As in a SEIR*S* model, recovered individuals may become resusceptible some time after recovering (although re-susceptibility can be excluded if not applicable or desired).
-
-<p align="center">
-  <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ExtSEIRS_compartments.png" width="700"></div>
-</p>
-
-The rates of transition between the states are governed by the parameters:
-* σ: rate of progression to infectiousness (inverse of latent period)
-* λ: rate of progression to (a)symptomatic state (inverse of pre-symptomatic period)
-* a: probability of an infected individual remaining asymptomatic
-* h: probability of a symptomatic individual being hospitalized
-* η: rate of progression to hospitalized state (inverse of onset-to-admission period)
-* γ: rate of recovery for non-hospitalized symptomatic individuals (inverse of symptomatic infectious period)
-* γ<sub>A</sub>: rate of recovery for asymptomatic individuals (inverse of asymptomatic infectious period)
-* γ<sub>H</sub>: rate of recovery hospitalized symptomatic individuals (inverse of hospitalized infectious period)
-* f: probability of death for hospitalized individuals (case fatality rate)
-* μ<sub>H</sub>: rate of death for hospitalized individuals (inverse of admission-to-death period)
-* ξ: rate of re-susceptibility (inverse of temporary immunity period; 0 if permanent immunity)
-
-Note that the extended model reduces to the basic SEIRS model for *a = 0*, *h = 0*, and *σ → 0*.
-
-<a name="model-tti"></a>
-#### Testing, Tracing, & Isolation
+### Testing, Tracing, & Isolation
 
 The effect of isolation-based interventions (e.g., isolating individuals in response to testing or contact tracing) are modeled by introducing compartments representing quarantined individuals. An individual may be quarantined in any disease state, and every disease state has a corresponding quarantine compartment (with the exception of the hospitalized state, which is considered a quarantine state for transmission and other purposes). Quarantined individuals follow the same progression through the disease states, but the rates of transition or other parameters may be different. There are multiple methods by which individuals can be moved into or out of a quarantine state in this framework.
 
 <p align="center">
-  <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ExtSEIRS_compartments_quarantine.png" width="700"></div>
+  <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/BothSEIRS_compartments_quarantine.png" width="800"></div>
 </p>
-
-In addition to the parameters given above, transitions between quarantine states are governed by the parameters:
-* σ<sub>Q</sub>: rate of progression to infectiousness for quarantined individuals (inverse of latent period)
-* λ<sub>Q</sub>: rate of progression to (a)symptomatic state for quarantined individuals (inverse of pre-symptomatic period)
-* γ<sub>Q<sub>S</sub></sub>: rate of recovery for quarantined non-hospitalized symptomatic individuals (inverse of symptomatic infectious period)
-* γ<sub>Q<sub>A</sub></sub>: rate of recovery for non-hospitalized asymptomatic individuals (inverse of asymptomatic infectious period)
 
 
 
