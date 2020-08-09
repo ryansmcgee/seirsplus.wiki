@@ -14,8 +14,8 @@ This package implements models of generalized SEIRS infectious disease dynamics 
 [**Basic SEIRS Model**]() | [**Extended SEIRS Model**](Extended-SEIRS-Model-Description)
 :-----:|:-----:
 <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/BasicSEIRS_compartments_padded.png" width="400"> | <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ExtSEIRS_compartments.png" width="400">
-[Model Description]() | [Model Description](Extended-SEIRS-Model-Description)
-[`SEIRSNetworkModel` docs]()<br>[`SEIRSModel` docs]() | [`ExtSEIRSNetworkModel` docs]()
+[Model Description](SEIRS-Model-Description) | [Model Description](Extended-SEIRS-Model-Description)
+[`SEIRSNetworkModel` docs](SEIRSModel-class)<br>[`SEIRSModel` docs](SEIRSNetworkModel-class) | [`ExtSEIRSNetworkModel` docs](ExtSEIRSNetworkModel-class)
 [Basic SEIRS Mean-field Model Demo](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Basic_SEIRS_Meanfield_Model_Demo.ipynb)<br>[Basic SEIRS Network Model Demo](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Basic_SEIRS_Network_Model_Demo.ipynb) | [Extended SEIRS Community TTI Demo](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Community_TTI_Demo.ipynb)<br>[Extended SEIRS Workplace TTI Demo](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Workplace_TTI_Demo.ipynb)
 
 #
