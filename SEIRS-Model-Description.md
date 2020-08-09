@@ -3,7 +3,7 @@
 * [ Compartment Model ](#compartments)
    * [ Disease States ](#compartments-disease)
    * [ Quarantine States ](#compartments-quarantine)
-* [ Deterministic Mean-field Model Implementation ](#deterministic-mean-field-model)
+* [ Deterministic Mean-field Model Implementation ](#deterministic-mean-field-model-implementation)
    * [ Transmission ](#detmodel-transmission)
    * [ Interventions (Testing and Isolation) ](#detmodel-tti)
 * [ Stochastic Network Model Implementation ](#netmodel)
