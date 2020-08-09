@@ -81,7 +81,7 @@ household_data = {
                  }
 ```
 
-#### Layer degrees
+#### Layer defintions
 
 The age brackets to be included in each network layer and the target mean degrees for each layer are defined by the `layer_info` dictionary. The default dictionary defining the layers is the following, which is based on degree data from [this study](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0050074):
 ```python
@@ -96,7 +96,7 @@ The user can provide their own dictionary with the same structure to override th
 
 This function can optionally return a version of the generated network where social distancing has been applied by using the edge pruning mechanism of the [`custom_exponential_graph()` function](#custom-exponential-graph-function) (also included in this package). The user provides a list of distancing magnitude values to the `distancing_scales` argument of the `generate_demographic_contact_network()` function (which are passed to the `scale` argument of the [`custom_exponential_graph()` function](#custom-exponential-graph-function); the smaller the scale value, the more edge pruning and thus distancing is applied. A version of the generated network is returned for every distancing scale in the list provided to `distancing_scales` (in addition to the baseline network). 
 
-#### Age-group isolation
+#### Age group isolation
 
 This function can optionally return a version of the generated network where some age groups have been isolated by having their **out-of-household** connections removed (within-household connections remain). The user provides a list of age group labels (`'0-9'`, `'10-19'`, `'20-29'`, etc.) to the `isolation_groups` argument of the `generate_demographic_contact_network()` function. If one or more age groups are provided to `isolation_groups`, a version of the generated network is returned where all specified age groups have had their out-of-household edges removed (in addition to the baseline network). 
 
@@ -106,11 +106,17 @@ The function that performs this network generation has the following arguments
 
 Argument | Description | Data Type | Default Value
 -----|-----|-----|-----
-```N``` | total runtime of simulation | numeric | REQUIRED
-```demographic_data``` | dictionary of [checkpoint](#checkpoints) lists (see section below) | dictionary | ```None```
-```layer_generator``` | (network model only) time interval to print sim status to console | numeric | 10
-```layer_info``` | if ```True```, print count in each state at print intervals, else just the time | bool | ```False```
-```distancing_scales``` | (network model only) time interval to print sim status to console | numeric | 10
-```isolation_groups``` | if ```True```, print count in each state at print intervals, else just the time | bool | ```False```
+```N``` | total number of nodes in the population | `int` | REQUIRED
+```demographic_data``` | dictionary specifying age and household composition distributions<br>*See [Demographic calibration](#demographic-calibration) for more info* | `dict` | REQUIRED
+```layer_generator``` | The algorithm to use in generating in network layer ([`'FARZ'`](#farz-networks) or ['`LFR'`](#lfr-networks) | `string` | `'FARZ'`
+```layer_info``` | dictionary specifying the age groups and mean degree targets for each network layer<br>*See [Layer definitions](#layer-defintions) for more info* | `dict` | `None`<br>*(use default layers)
+```distancing_scales``` | list of social distancing scales for which versions of the network should be returned <br>*See [Social distancing](#social-distancing) for more info*  | numeric | 10
+```isolation_groups``` | list of age groups for which a version of the network should be returned with their out-of-household edges removed<br>*See [Age group isolation](#age-group-isolation) for more info* | bool | ```False```
 
+This function returns the following
 
+Returned | Description | Data Type 
+-----|-----|-----
+`graphs` | list of graphs (networks) generated, includes baseline network always, includes distancing and/or age group isolation versions as applicable | list of `networkx Graph` objects
+`individualAgeBracketLabels` | list of the age groups assigned to each of the `N` nodes | `list` of `strings`
+`households` | list of lists giving the node IDs for each household | `list` of `lists` of `ints`
