@@ -16,7 +16,7 @@
 [Network Generation](Network-generation)
 
 **Simulation Demos**
- - [Ext. SEIRS Community TTI](TODO)
- - [Ext. SEIRS Workplace TTI](TODO)
- - [Basic SEIRS Model](TODO)
- - [Basic SEIRS Network Model](TODO)
+ - [Ext. SEIRS Community TTI](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Community_TTI_Demo.ipynb)
+ - [Ext. SEIRS Workplace TTI](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Workplace_TTI_Demo.ipynb)
+ - [Basic SEIRS Model](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Basic_SEIRS_Meanfield_Model_Demo.ipynb)
+ - [Basic SEIRS Network Model](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Basic_SEIRS_Network_Model_Demo.ipynb)
