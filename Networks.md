@@ -141,8 +141,8 @@ The function that performs this network modification has the following arguments
 
 Argument | Description | Data Type | Default Value
 -----|-----|-----|-----
-```base_graph``` | the base graph that is to be modified <br>*(if `None` provided, this function will generate a [BA network](#barabasi-albert-networks) as a starting point using to the optional `m` and `n` arguments | `networkx Graph` object | `None`
+```base_graph``` | the base graph that is to be modified <br>*(if `None` provided, this function will generate a [BA network](#barabasi-albert-ba-networks) as a starting point using to the optional `m` and `n` arguments | `networkx Graph` object | `None`
 ```scale``` | the scale (mean) of the exponential distribution used in the edge pruning method (denoted *M* above). The smaller the scale, the more edges are pruned. | `int` | `100`
 ```min_num_edges``` | A minimum number of edges to ensure all nodes are left with after pruning | `int` | `0`
-```m``` | the *m* argument of the `networkx` [BA network](#barabasi-albert-networks) generator (only relevant if no `base_graph` provided | `int` | `9`
-```n``` | the size (num nodes) of the `networkx` [BA network](#barabasi-albert-networks) to be generated (only relevant if no `base_graph` provided | `int` | `None`
+```m``` | the *m* argument of the `networkx` [BA network](#barabasi-albert-ba-networks) generator (only relevant if no `base_graph` provided | `int` | `9`
+```n``` | the size (num nodes) of the `networkx` [BA network](#barabasi-albert-ba-networks) to be generated (only relevant if no `base_graph` provided | `int` | `None`
