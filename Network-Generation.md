@@ -167,11 +167,11 @@ The function that performs this network modification has the following arguments
 Argument | Description | Data Type | Default Value
 -----|-----|-----|-----
 `num_cohorts` | number of cohort layers to generate | `int` | `1`
-`num_nodes_per_cohort` | number of nodes per cohort<br>*number of nodes per FARZ layer, FARZ param `n`*<br>*(can provide single value to use in all cohorts or list of values for each cohort)* | `int` or `list` | `100`
-`num_teams_per_cohort` | number of teams per cohort<br>*number of communities per FARZ layer, FARZ param `k`*<br>*(can provide single value to use in all cohorts or list of values for each cohort)* | t | `10`
-`mean_intracohort_degree` | mean number of within cohort contacts per individual<br>*mean degree per FARZ layer, FARZ param `m`<br>*(can provide single value to use in all cohorts or list of values for each cohort)* | t | `6`
+`num_nodes_per_cohort` | number of nodes per cohort<br>*number of nodes per FARZ layer, [FARZ param](#farz-parameters) `n`*<br>*(can provide single value to use in all cohorts or list of values for each cohort)* | `int` or `list` | `100`
+`num_teams_per_cohort` | number of teams per cohort<br>*number of communities per FARZ layer, [FARZ param](#farz-parameters) `k`*<br>*(can provide single value to use in all cohorts or list of values for each cohort)* | t | `10`
+`mean_intracohort_degree` | mean number of within cohort contacts per individual<br>*mean degree per FARZ layer, [FARZ param](#farz-parameters) `m`<br>*(can provide single value to use in all cohorts or list of values for each cohort)* | t | `6`
 `pct_contacts_intercohort` | percentage of each employee's total workplace contacts (total degree) that are inter-cohort interactions | `float` | `0.2`
-`farz_params` | dictionary specifying parameters for the FARZ network generator, other than params `n`, `k`, and `m` which are given by the arguments above<br>default: `{'alpha':5.0, 'gamma':5.0, 'beta':0.5, 'r':1, 'q':0.0, 'phi':1, 'b':0, 'epsilon':1e-6}` | `dict` | see left
+`farz_params` | dictionary specifying [parameters for the FARZ network generator](#farz-parameters), other than params `n`, `k`, and `m` which are given by the arguments above<br>default: `{'alpha':5.0, 'gamma':5.0, 'beta':0.5, 'r':1, 'q':0.0, 'phi':1, 'b':0, 'epsilon':1e-6}` | `dict` | see left
 `distancing_scales` | list of social distancing scales for which versions of the network should be returned <br>*See [Social distancing](#distancing) for more info*  | `list` | `[]`
 
 This function returns the following
