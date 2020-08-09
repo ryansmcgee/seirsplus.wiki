@@ -53,7 +53,7 @@ Code implementing the FARZ algorithm can be found [on github](https://github.com
 
 ### Demographic Community Network
 
-<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/demographic_community_network.png" width="600">
+<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/demographic_community_network.png" width="500">
 
 We define a function for generating community-level contact networks with realistic network properties as well as age-stratification, households, and communities (e.g., schools, workplaces) that are calibrated to demographic statistics for a population of interest.
 
