@@ -111,7 +111,7 @@ This model considers two modes of disease transmission: a well-mixed mode of [gl
 
 ##### Individual Transmissibility Values
 
-All individuals are assigned an *Individual Transmissibility Value* value, which are stored in the `beta` attribute of the model object (e.g., `model.beta[i]` gives the Individual Transmissibility Value β<sup>i</sup> for the *i*th individual).
+All individuals are assigned an *Individual Transmissibility Value*, which are stored in the `beta` attribute of the model object (e.g., `model.beta[i]` gives the Individual Transmissibility Value β<sup>i</sup> for the *i*th individual).
 
 The means of the Individual Transmissibility Values for infectious subpopulations are used to calculate the global transmission terms. Individual Transmissibility Values may also be used to generate the Pairwise Transmissibility Values used to calculate the local transmission terms when no specific local/pairwise transmissibility values are provided by the user. 
 
