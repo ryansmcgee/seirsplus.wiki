@@ -8,10 +8,10 @@
 **Basic SEIRS Model**
  - [Model Descriptions](SEIRS-Model-Description)
     - [Compartments](SEIRS-Model-Description#compartments)
-    - [Mean-field model](SEIRS-Model-Description#deterministic-mean-field-model-implementation)
     - [Network model](SEIRS-Model-Description#stochastic-network-model-implementation)
- - [`SEIRSModel`](SEIRSModel-Class)
+    - [Mean-field model](SEIRS-Model-Description#deterministic-mean-field-model-implementation)
  - [`SEIRSNetworkModel`](SEIRSNetworkModel-Class)
+ - [`SEIRSModel`](SEIRSModel-Class)
 
 [Network Generation](Network-generation)
 
