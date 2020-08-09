@@ -54,7 +54,7 @@ Constructor Argument | Parameter Description | Data Type | Default Value
 ` q                   ` | intensity of global interactions for quarantined individuals | `float` or `list`-like | `0.0`
 ` alpha_Q             ` | susceptibility to infection for quarantined individuals | `float` or `list`-like | `None` <br>*(set equal to `alpha`)*
 ` beta_Q              ` | transmissibility of quarantined individuals | `float` or `list`-like | `None` <br>*(set equal to `beta`)*
-` beta_Q_local        ` | transmissibility of quarantined individuals in local interactions (between quarantine contacts)<br>*See [Transmissibility Parameters](TODO) for more info* | `float` or `list`-like | `None` <br>*(use `beta_Q` values)*
+` beta_Q_local        ` | transmissibility of quarantined individuals in local interactions (between quarantine contacts)<br>*See [Transmissibility Parameters](#transmissibility-parameters) for more info* | `float` or `list`-like | `None` <br>*(use `beta_Q` values)*
 ` delta_Q             ` | quarantined individuals' connectivity correction factor (for use in calculating propensity for exosure from local interactions)<br>*See [Connectivity Correction Factors](#connectivity-correction-factors) for more info* | `float` or `list`-like | `None`<br>*(use a log-degree term)*
 ` sigma_Q             ` | rate of progression to infectiousness for quarantined individuals (inverse of latent period) | `float` or `list`-like | `None` <br>*(set equal to `sigma`)*
 ` gamma_Q             ` | rate of recovery for quarantined individuals (inverse of infectious period) | `float` or `list`-like | `None` <br>*(set equal to `gamma`)*
@@ -182,7 +182,7 @@ Epidemic scenarios of interest often involve interaction networks that change in
 
 Here are a few examples of instantiating and initializing the SEIRS network model. This is far from an exhaustive list of use cases, and not all parameters and features are shown being used (the parameter values that are shown are just illustrative placeholders).
 
-For an example of this model being used to simulate a sophisticated TTI scenario, see the [Community TTI](TODO) and [Workplace TTI](TODO) examples. 
+For an example of this model being used to simulate a sophisticated TTI scenario, see the [Community TTI](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Community_TTI_Demo.ipynb) and [Workplace TTI](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Workplace_TTI_Demo.ipynb) examples. 
 
 
 ##### Minimal SEIR dynamics on a network
