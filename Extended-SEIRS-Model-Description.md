@@ -181,7 +181,7 @@ A sophisticated and flexible [Testing, Tracing, and Isolation (TTI) Simulation L
 
 #### Rate-based Testing
 
-<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ExtSEIRS_compartments_quarantine_ratetesting.png" height="500">
+<img align="right" src="https://github.com/ryansmcgee/seirsplus/blob/master/images/ExtSEIRS_compartments_quarantine_ratetesting.png" height="300">
 
 Testing can be modeled using the [quarantine compartments](#compartments-quarantine) and associated state transitions (highlighted arrows in diagram). Susceptible, exposed, pre-symptomatic, symptomatic, and asymptomatic individuals are tested at rates *θ<sub>S</sub>*, *θ<sub>E</sub>*, *θ<sub>pre</sub>*, *θ<sub>sym</sub>*, and *θ<sub>asym</sub>*, respectively, and test positively for infection with probabilities (i.e., sensitivities) *ψ<sub>S</sub>*, *ψ<sub>E</sub>*, *ψ<sub>pre</sub>*, *ψ<sub>sym</sub>*, and *ψ<sub>asym</sub>*, respectively (See [Model Equations](#netmodel-equations) for more details)(the false positive rate is assumed to be zero). A positive test result moves an individual into the appropriate quarantine state, where rates of transmission, progression, recovery, network connectivity, or other properties may be different. Individuals remain in [isolation](#isolation) until their designated isolation time has been reached. 
 
