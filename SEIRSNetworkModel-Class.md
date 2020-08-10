@@ -358,8 +358,8 @@ E = model.numE            # time series of E counts
 I = model.numI            # time series of I counts
 R = model.numR            # time series of R counts
 F = model.numF            # time series of F counts
-Q_E = model.numE          # time series of Q_E counts
-Q_I = model.numI          # time series of Q_I counts
+Q_E = model.numQ_E        # time series of Q_E counts
+Q_I = model.numQ_I        # time series of Q_I counts
 
 
 t = model.tseries         # time values corresponding to the above time series
