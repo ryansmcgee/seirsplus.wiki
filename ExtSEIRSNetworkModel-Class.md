@@ -415,11 +415,11 @@ I_sym = model.numI_sym    # time series of I_sym counts
 I_asym = model.numI_asym  # time series of I_asym counts
 R = model.numR            # time series of R counts
 F = model.numF            # time series of F counts
-Q_S = model.numS          # time series of Q_S counts
-Q_E = model.numE          # time series of Q_E counts
-Q_pre = model.numI_pre    # time series of Q_pre counts
-Q_sym = model.numI_sym    # time series of Q_sym counts
-Q_asym = model.numI_asym  # time series of Q_asym counts
+Q_S = model.numQ_S        # time series of Q_S counts
+Q_E = model.numQ_E        # time series of Q_E counts
+Q_pre = model.numQ_pre    # time series of Q_pre counts
+Q_sym = model.numQ_sym    # time series of Q_sym counts
+Q_asym = model.numQ_asym  # time series of Q_asym counts
 Q_R = model.numR          # time series of Q_R counts
 Q_F = model.numF          # time series of Q_F counts
 
