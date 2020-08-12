@@ -66,6 +66,8 @@ The dynamics of the SEIRS model can be described by the following system of diff
   <img src="https://github.com/ryansmcgee/seirsplus/blob/master/images/SEIRS_deterministic_equations.png" width="150"></div>
 </p> 
 
+where *S*, *E*, *I*, *Q_E*, *Q_I*, *R*, and *F* are the numbers of susceptible, exposed, infectious, quarantined exposed, quarantined infectious, recovered, and deceased individuals, respectively, and where *N* is the total number of individuals in the populations.
+
 <a name="detmodel-transmission"></a>  
 ## Transmission 
 
