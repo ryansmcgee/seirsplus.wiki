@@ -6,6 +6,10 @@ Stochastic Network Model Implementation
       - Transmissibilities
       - Susceptibilities
       - ...
+   - [Separate page?] Specifying custom compartment models
+      - JSON
+      - Compartment model builder
+      - (pre-builts)
 - Contact networks
 - Individual heterogeneity (in params)
 - Stochastic dynamics
@@ -45,7 +49,15 @@ Interventions
    - Masking
    - Vaccines
       
-      
+COVID 
+   - Pre-built models
+   - Pre-built scenarios
+
+Networks
+   - Generic (FARZ)
+   - Community
+   - Primary school
+   - Secondary school
 
 
 
