@@ -67,13 +67,15 @@ Suspendisse potenti. Nam quis rutrum purus. Donec vel viverra est. Etiam vitae j
 
 ## Compartment model
 
+Consider a single locus with a set of alleles <img src="https://render.githubusercontent.com/render/math?math=\left\{ A_i : i \in 1, \dots, m \right\}"> in a population of haploid organisms that reproduce asexually in discrete non-overlapping generations. Let the number of offspring possessing allele \(A_i\) in generation \(t\) be \(n_i^{t}\), and let the frequency of allele \(A_i\) in generation \(t\) be \(p_i^t = n_i^t / N^t\), where \(N^t = \sum_{i} n_i^t\) is the total size of the population in generation \(t\).
+
 In purus sapien, suscipit ac turpis ut, posuere varius turpis. Aenean eget diam dui. Donec mi augue, finibus nec nisi quis, rutrum aliquam dolor. Duis sem metus, suscipit quis odio vel, rutrum vehicula ipsum. Sed finibus massa nunc, eget eleifend nisi congue quis. Cras finibus urna quis elit sodales, in gravida dui aliquam. Morbi leo dolor, elementum ut tincidunt sit amet, fringilla quis augue. Cras nibh eros, congue sit amet metus quis, pulvinar aliquam erat. Aliquam volutpat consequat metus, eget vehicula velit. In ullamcorper egestas maximus. Nullam vitae magna lacinia, consectetur lacus sit amet, maximus orci. Praesent lacinia metus vitae lectus maximus tristique. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam urna metus, sollicitudin ut scelerisque vel, euismod vel neque. Pellentesque a neque id dolor ullamcorper porttitor a in nibh. Vestibulum hendrerit venenatis mi, id condimentum tortor vehicula non.
 
 Nullam quam massa, accumsan a malesuada et, sollicitudin ut odio. Sed tempor et lectus et gravida. Proin tempus quis dui non tempor. Aliquam et lorem nec dolor interdum porttitor eu eu dolor. Ut diam ligula, luctus in finibus commodo, porta vitae risus. Ut vehicula eleifend sapien, id pretium nunc congue et. Donec a sodales justo, quis scelerisque quam. Suspendisse in dictum leo, id tincidunt neque. Etiam maximus interdum nisl, vitae sodales erat lacinia sit amet. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Aenean tincidunt commodo convallis. Phasellus eu purus condimentum, tempor mauris nec, suscipit leo. Nullam egestas eget leo nec rutrum.
 
 Duis posuere, odio vitae pellentesque faucibus, dui erat bibendum neque, quis mollis eros felis ut purus. Duis interdum sit amet elit sit amet iaculis. Cras finibus urna quis pellentesque dapibus. Aliquam interdum hendrerit volutpat. Donec aliquet dictum vulputate. Maecenas sit amet lectus lorem. Nam dolor nibh, maximus malesuada mi id, tempor imperdiet mi. Suspendisse sit amet ligula sed tellus elementum molestie. Fusce vehicula tristique massa blandit aliquet. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; 
 
-<img src="https://render.githubusercontent.com/render/math?math=e^{i \pi} = -1">
+<img src="https://render.githubusercontent.com/render/math?math=\left\{ A_i : i \in 1, \dots, m \right\}">
 
 
 
