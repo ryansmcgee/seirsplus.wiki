@@ -2,12 +2,6 @@
 
 This package implements models of generalized SEIRS infectious disease dynamics with extensions that allow us to study the effect of social contact network structures, heterogeneities, stochasticity, and interventions, such as social distancing, testing, contact tracing, and isolation. 
 
-#### *Latest Release: v1.0 (9 Aug 2020)*
-* Full rollout of [Extended SEIRS Model](Extended-SEIRS-model-description), [TTI simulation loop](TTI-Simulation-loop), and [network generators](network-generation) for [community](network-generation#demographic-community-network) and [workplace](network-generation#workplace-network) populations.
-* Example notebooks with in-depth walkthroughs of sophisticated [Community TTI](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Community_TTI_Demo.ipynb) and [Workplace TTI](https://github.com/ryansmcgee/seirsplus/blob/master/examples/Extended_SEIRS_Workplace_TTI_Demo.ipynb) simulations.
-* The [`SEIRSModel`](SEIRSModel-class) and [`SEIRSNetworkModel`](SEIRSNetworkModel-class) classes have been refactored to be in line with [Extended SEIRS Model](Extended-SEIRS-model-description) conventions. The dynamics and core implementations remain the same, but some variable names have changed, etc.
-    * The versions of these classes from before 9 Aug 2020 are now located in the `legacy_models.py` module.
-* Launch of new [wiki site](https://github.com/ryansmcgee/seirsplus/wiki) for thorough documentation of models and package features
 
 ## Overview
 
